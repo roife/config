@@ -1,14 +1,7 @@
-{ inputs, pkgs, ... }:
+{ lib, pkgs, ... }:
 {
-  home.packages = [
-    (inputs.fenix.packages.${pkgs.stdenv.hostPlatform.system}.stable.withComponents [
-      "cargo"
-      "rustc"
-      "clippy"
-      "rustfmt"
-      "rust-src"
-      "rust-analyzer"
-    ])
-    pkgs.pest-ide-tools
+  home.packages = with pkgs; [
+    rustup
+    pest-ide-tools
   ];
 }

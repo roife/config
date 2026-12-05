@@ -57,7 +57,21 @@
     # Accounts
     bitwarden-cli
   ] ++ lib.optionals graphical [
-    qq
+    # Workaround: nixpkgs-26.11 pins macOS QQ 7.0.2 whose upstream DMG returns 404.
+    (if pkgs.stdenv.hostPlatform.isDarwin then
+      qq.overrideAttrs (old: {
+        version = "7.0.3-2026-11-03";
+        src = old.src.overrideAttrs (oldSrc: {
+          name = "QQ_7.0.3_261103_01.dmg";
+          outputHash = "sha256-Lx2a4dHwK/fhsKYjOYF9TwFvSlncK9PAqiigz0yja7E=";
+          buildCommand = builtins.replaceStrings
+            [ "https://qqdl.gtimg.cn/qqfile/QQNTV2/9.9.36/release/837fcb63/QQ_7.0.2_260924_01.dmg" ]
+            [ "https://qqdl.gtimg.cn/qqfile/QQNTV2/9.9.37/release/a8ffd03b/QQ_7.0.3_261103_01.dmg" ]
+            oldSrc.buildCommand;
+        });
+      })
+    else
+      qq)
     wechat
     (darktable.override { withAi = true; })
   ];
