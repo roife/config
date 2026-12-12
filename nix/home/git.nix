@@ -12,6 +12,7 @@
         quotepath = false;
         untrackedCache = true;
       };
+      feature.manyFiles = true;
       init.defaultBranch = "main";
       fetch.prune = true;
       push.autoSetupRemote = true;

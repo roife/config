@@ -9,10 +9,9 @@ Resolve `SKILL_DIR` to the directory containing this file. Use the bundled scrip
 
 ## Choose the operation
 
-- **Archive or refresh** the requested collection through download, video quality upgrade where applicable, and local validation.
-- **Resume** from the existing media directory, manifest and quality report. Run the first incomplete stage and the remaining checks for the requested outcome. A quality-only repair can reuse the bookmark snapshot.
-- **Verify:** use local validation below. Fetch/download only for requested repair or refresh.
-- **Metadata export:** add `--metadata-only` to download. `bookmarkFetchComplete: true` finishes this request even if skipped media cause exit code 2 and `complete: false`. This does not qualify the archive for clearing.
+- **Archive or refresh** through download, video upgrade where applicable and local validation. **Resume** at the first incomplete stage using the existing files, manifest and quality report. Reuse the snapshot for quality-only repairs.
+- **Verify** locally with `--validate-only`. Only fetch or repair when requested.
+- **Export metadata** with `--metadata-only`. Require `bookmarkFetchComplete: true` even if media were skipped. In that case exit 2 and `complete: false` can still mean a successful export. A metadata-only snapshot cannot serve as a full archive for clearing.
 
 ## Setup when needed
 
@@ -58,12 +57,12 @@ Require an explicit request to clear online bookmarks; it also authorizes recove
 "$SKILL_DIR/scripts/clear_twitter_bookmarks.py" --metadata "$METADATA"
 ```
 
-The script validates the archive, snapshots live bookmarks, checks ID coverage, paces removals, and verifies the remaining count.
+The script checks local completeness and live ID coverage before removals, then checks the live remainder. Use the current run’s diagnostics. A failed preflight can leave an older report in place.
 
-When clear exits with code 3, follow the current diagnostic. For missing IDs, refresh and validate the archive before retrying. For a capped live snapshot, raise `--max-bookmarks` on the clear command so its own preflight can establish coverage. Use `--allow-unarchived` only with explicit authorization to delete unarchived content. After a partial clear, use the current run’s report and retry through the same preflight while progress is possible. An earlier report can survive a failed preflight and cannot establish the outcome of this run.
-
-Report from `$METADATA/clear-bookmarks-report.json`. Require `complete: true`, `failed` length 0, and `remaining: 0`.
+- Exit 3 means no removal started. For missing IDs refresh and validate the archive. For a capped live snapshot raise `--max-bookmarks` on the clear command. Only explicit permission to remove unarchived content allows `--allow-unarchived`.
+- After partial removal, retry through the same preflight while making progress. Stop on a repeated unchanged failure and report the blocker. Preserve the archive for recovery.
+- Claim success only from this run’s `$METADATA/clear-bookmarks-report.json` with `complete: true`, empty `failed` and `remaining: 0`. Without a successful live check, the remainder is unknown.
 
 ## Report
 
-Identify the operation and the media and metadata paths so the user can reopen or resume the archive. Report applicable downloaded, reused, upgraded, failed, and removed counts from the manifest and reports. Online remaining counts require a successful live fetch; otherwise say unverified. Resume after interruption instead of deleting the archive.
+Give the operation, relevant media and metadata paths, and applicable downloaded, reused, upgraded, failed or removed counts from current records. For incomplete work, identify what is usable and where to resume.
