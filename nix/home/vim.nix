@@ -114,6 +114,13 @@
       " Toggle mouse capture when terminal-native selection is needed.
       nnoremap <silent> <leader>um :let &mouse = &mouse ==# "" ? "a" : ""<CR>
 
+      " Share Vim's default register with the system clipboard when supported.
+      if has('unnamedplus')
+        set clipboard^=unnamedplus
+      elseif has('clipboard')
+        set clipboard^=unnamed
+      endif
+
       " Explicit system clipboard access when supported by this Vim build.
       if has('clipboard')
         nnoremap <leader>y "+y
