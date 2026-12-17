@@ -2,7 +2,7 @@
 # Only non-default preferences are declared; undeclared ones stay writable in
 # System Settings. Removing a declaration leaves the current value in place.
 # Some settings take effect after logging out and back in.
-{ config, lib, ... }:
+{ config, lib, graphical, ... }:
 {
   imports = [ ../modules/homebrew.nix ];
 
@@ -13,7 +13,7 @@
       "ghostty"
       "google-chrome"
       "squirrel-app"
-    ];
+    ] ++ lib.optional graphical "rex-app"; # Rex GUI client (currently macOS-only).
     masApps = {
       "AdGuard for Safari" = 1440147259;
       "Bob" = 1630034110;

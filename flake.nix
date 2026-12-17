@@ -19,6 +19,10 @@
     };
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
     colorscheme.url = "github:roife/nix-colorscheme";
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs@{ nixpkgs, home-manager, ... }:

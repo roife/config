@@ -12,6 +12,7 @@
     ./mail.nix
     ./emacs.nix
     ./vim.nix
+    ./rex.nix
     ./rime.nix
     ./agents.nix
     ../lang/java.nix
