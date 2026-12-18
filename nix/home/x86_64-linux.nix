@@ -7,6 +7,7 @@
 
   home.packages = [
     pkgs.clashtui
+    pkgs.codeql
     pkgs.mihomo
   ] ++ lib.optionals graphical [ pkgs.google-chrome ];
 }

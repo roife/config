@@ -10,6 +10,7 @@
     brews = [ "mas" "coreutils" ];
     casks = [
       "bettertouchtool"
+      "codeql"
       "ghostty"
       "google-chrome"
       "squirrel-app"
