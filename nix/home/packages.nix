@@ -2,6 +2,8 @@
 {
   nixpkgs.config.allowUnfreePredicate = pkg:
     builtins.elem (lib.getName pkg) [
+      "antigravity-cli"
+      "antigravity-hub"
       "chatgpt"
       "codeql"
       "google-chrome"
