@@ -1,5 +1,5 @@
 ---
-name: code-review-diff
+name: guided-review-diff
 description: 带用户分段理解和审阅指定 diff，并续接审阅进度。用于“带我 review”“逐段讲解改动”；不用于自动查 bug 或一次性变更摘要。
 ---
 
