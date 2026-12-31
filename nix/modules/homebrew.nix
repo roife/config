@@ -3,7 +3,7 @@
 # Homebrew itself is installed and pinned by nix-homebrew. It only ships a
 # nix-darwin module, so it is evaluated on its own (with freeform stand-ins for
 # the nix-darwin options it sets) to reuse its setup script, `brew` launcher
-# and fish integration. Packages are then applied with `brew bundle`.
+# and zsh integration. Packages are then applied with `brew bundle`.
 { config, inputs, lib, pkgs, ... }:
 let
   inherit (lib) mkOption types;
@@ -43,7 +43,7 @@ in
 
   config = {
     home.packages = nixHomebrew.environment.systemPackages;
-    programs.fish.interactiveShellInit = nixHomebrew.programs.fish.interactiveShellInit;
+    programs.zsh.initContent = lib.mkOrder 550 nixHomebrew.programs.zsh.interactiveShellInit;
 
     # Runs as root like under nix-darwin; init.sh keeps the sudo timestamp fresh.
     # Skipped when neither the setup script nor the Brewfile changed since the last run.

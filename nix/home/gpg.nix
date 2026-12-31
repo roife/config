@@ -26,6 +26,6 @@ in
     maxCacheTtlSsh = 12 * 60 * 60;
   };
 
-  # Keep HM's configuration and Fish integration; let GnuPG auto-start on macOS.
+  # Keep Home Manager integration and let GnuPG auto-start on macOS.
   launchd.agents.gpg-agent.enable = lib.mkIf isDarwin (lib.mkForce false);
 }

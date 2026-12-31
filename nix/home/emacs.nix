@@ -26,6 +26,11 @@
     extraOptions = [ "--init-directory=${config.xdg.configHome}/emacs" ];
   };
 
+  programs.zsh.initContent = ''
+    e() { (( $# )) || set -- .; command emacsclient -t "$@"; }
+    ec() { (( $# )) || set -- .; command emacsclient -c "$@"; }
+  '';
+
   home.packages = [
     pkgs.mupdf.dev # Headers and pkg-config metadata for emacs-reader.
   ];

@@ -7,7 +7,7 @@
   imports = [ ../modules/homebrew.nix ];
 
   homebrew = {
-    brews = [ "mas" "coreutils" ];
+    brews = [ "mas" "coreutils" ] ++ lib.optional graphical "daipeihust/tap/im-select";
     casks = [
       "bettertouchtool"
       "google-chrome"

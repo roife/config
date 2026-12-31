@@ -6,7 +6,7 @@
     ./fonts.nix
     ./darktable.nix
     ./colorscheme.nix
-    ./fish.nix
+    ./zsh.nix
     ./git.nix
     ./gpg.nix
     ./mail.nix

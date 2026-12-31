@@ -81,7 +81,28 @@ activation="$(
     fi
     nix build --impure --no-update-lock-file --no-link --print-out-paths "git+file://${config_dir}#$target"
 )"
-"$activation/activate"
+
+# Switch before replacing a profile that already provides zsh. Fresh installs
+# need activation first to put the executable in the profile.
+login_shell="$HOME/.nix-profile/bin/zsh"
+set_login_shell() {
+    if ! grep -Fqx "$login_shell" /etc/shells; then
+        printf '%s\n' "$login_shell" | sudo tee -a /etc/shells >/dev/null
+    fi
+    if [[ "$platform" == Darwin ]]; then
+        [[ "$(dscl . -read "/Users/$username" UserShell)" == "UserShell: $login_shell" ]] && return 0
+        sudo chsh -s "$login_shell" "$username"
+    else
+        sudo usermod --shell "$login_shell" "$username"
+    fi
+}
+if [[ -x "$login_shell" ]]; then
+    set_login_shell
+    "$activation/activate"
+else
+    "$activation/activate"
+    set_login_shell
+fi
 export PATH="$HOME/.nix-profile/bin:$PATH"
 
 # GPG / SSH
@@ -140,18 +161,6 @@ if [[ "$platform" == Darwin ]]; then
 else
     systemctl --user import-environment SSH_AUTH_SOCK PATH
     systemctl --user --no-block restart emacs.service
-fi
-
-# Login shell
-fish_path="$HOME/.nix-profile/bin/fish"
-if [[ ! -f /etc/shells ]] || ! grep -Fqx "$fish_path" /etc/shells; then
-    printf '%s\n' "$fish_path" | sudo tee -a /etc/shells >/dev/null
-fi
-if [[ "${SHELL:-}" != "$fish_path" ]]; then
-    if [[ "$platform" == Linux ]]; then
-        sudo usermod --shell "$fish_path" "$username" || true
-    fi
-    sudo chsh -s "$fish_path" "$username"
 fi
 
 printf '%s\n' 'Done. Log out and back in.'
