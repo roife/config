@@ -79,7 +79,7 @@ let
   squirrelPatch = {
     app_options = {
       "com.apple.Spotlight".ascii_mode = true;
-      "com.mitchellh.ghostty".ascii_mode = true;
+      "com.superlogical.rex".ascii_mode = true;
       "org.gnu.Emacs" = { ascii_mode = true; no_inline = true; };
     };
     style = {

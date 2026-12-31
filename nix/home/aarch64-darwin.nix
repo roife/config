@@ -11,7 +11,6 @@
     casks = [
       "bettertouchtool"
       "codeql"
-      "ghostty"
       "google-chrome"
       "squirrel-app"
     ] ++ lib.optional graphical "rex-app"; # Rex GUI client (currently macOS-only).
