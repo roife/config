@@ -1,10 +1,7 @@
 { pkgs, ... }:
 {
   home.sessionPath = [ "$HOME/.local/bin" ];
-  programs.fzf = {
-    enable = true;
-    enableFishIntegration = true;
-  };
+  programs.fzf.enable = true;
   programs.fish = {
     enable = true;
     plugins = map (name: {
@@ -23,8 +20,8 @@
       # Nix profile PATH, certificate bundle and other environment.
       if test -f /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.fish
         source /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.fish
-      else
-        source_if_exists "$HOME/.nix-profile/etc/profile.d/nix.fish"
+      else if test -f "$HOME/.nix-profile/etc/profile.d/nix.fish"
+        source "$HOME/.nix-profile/etc/profile.d/nix.fish"
       end
       fish_add_path --path "$HOME/.local/bin"
     '';
@@ -44,14 +41,6 @@
           set_color (test $last_status -eq 0; and echo green; or echo red)
           printf '%s ' (prompt_pwd --dir-length=0)
           set_color normal
-        '';
-      };
-      source_if_exists = {
-        description = "Source a file if it exists";
-        body = ''
-          if test -f "$argv[1]"
-            source "$argv[1]"
-          end
         '';
       };
       e = {

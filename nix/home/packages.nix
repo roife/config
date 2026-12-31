@@ -5,6 +5,7 @@
       "antigravity-cli"
       "antigravity-hub"
       "chatgpt"
+      "chatgpt-primary-runtime"
       "codeql"
       "google-chrome"
       "qq"
@@ -81,7 +82,6 @@
     else
       qq)
     wechat
-    (darktable.override { withAi = true; })
   ];
 
   programs.ripgrep = {

@@ -1,6 +1,8 @@
 { lib, pkgs, graphical, ... }:
-{
-  xdg.configFile = lib.mkIf (graphical && pkgs.stdenv.hostPlatform.isLinux) {
+lib.mkIf graphical {
+  home.packages = [ (pkgs.darktable.override { withAi = true; }) ];
+
+  xdg.configFile = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
     "darktable/darktablerc-common" = {
       force = true;
       text = ''

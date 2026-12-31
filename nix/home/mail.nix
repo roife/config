@@ -4,7 +4,7 @@
 
   accounts.email = {
     certificatesFile = null;
-    maildirBasePath = "${config.home.homeDirectory}/.local/share/mail";
+    maildirBasePath = "${config.xdg.dataHome}/mail";
     accounts.gmail = {
       primary = true;
       flavor = "gmail.com";

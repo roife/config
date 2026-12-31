@@ -23,7 +23,7 @@ git -C "$config_dir" remote set-url origin git@github.com:roife/config.git
 ```
 
 重跑：`bash ~/.config/init.sh`。
-- `--no-gui`（仅 Linux）跳过桌面应用、KDE 和 Rime，并使用终端版 Emacs。
+- `--no-gui`（仅 Linux）跳过桌面应用和 KDE，使用终端版 Emacs；仍保留 Rime 数据和 `librime`，供 Emacs 输入与分词使用。
 - 可选 `GITHUB_TOKEN` 环境变量会自动用于 Nix 构建。
 
 直接用 Nix 构建时，通过 `HOME_MANAGER_USERNAME` 指定用户名（需 `--impure`，默认 `roifewu`）。
