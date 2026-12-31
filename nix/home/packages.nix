@@ -6,7 +6,6 @@
       "antigravity-hub"
       "chatgpt"
       "chatgpt-primary-runtime"
-      "codeql"
       "google-chrome"
       "qq"
       "wechat"

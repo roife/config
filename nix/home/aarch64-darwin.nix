@@ -10,7 +10,6 @@
     brews = [ "mas" "coreutils" ];
     casks = [
       "bettertouchtool"
-      "codeql"
       "google-chrome"
       "squirrel-app"
     ] ++ lib.optional graphical "rex-app"; # Rex GUI client (currently macOS-only).
