@@ -1,5 +1,9 @@
 set nocompatible
 syntax enable
+" Preserve theme colors instead of using a remapped terminal palette.
+if has('termguicolors') && ($COLORTERM ==# 'truecolor' || $COLORTERM ==# '24bit')
+  set termguicolors
+endif
 " Bundled Gruvbox-derived theme; keep terminal background detection.
 colorscheme retrobox
 filetype plugin indent on
