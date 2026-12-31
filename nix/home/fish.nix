@@ -1,6 +1,39 @@
-{ pkgs, ... }:
+{ lib, pkgs, graphical, ... }:
+let
+  inherit (pkgs.stdenv.hostPlatform) isDarwin isLinux;
+  englishInput =
+    if isDarwin then "${lib.getExe pkgs.macism} com.apple.keylayout.ABC"
+    else "${pkgs.fcitx5}/bin/fcitx5-remote --check -c";
+in
 {
   home.sessionPath = [ "$HOME/.local/bin" ];
+
+  xdg.configFile."fish/conf.d/input-source.fish" = lib.mkIf graphical {
+    text = ''
+      status is-interactive; or return
+      if set -q SSH_CONNECTION; or set -q SSH_TTY
+        return
+      end
+      ${lib.optionalString isLinux ''
+        if not set -q DISPLAY; and not set -q WAYLAND_DISPLAY
+          return
+        end
+      ''}
+      # Reset only on focus, so a manual switch to Chinese lasts until focus changes.
+      function __fish_english_on_focus --on-event fish_focus_in
+        ${englishInput} >/dev/null 2>&1
+      end
+
+      # Enable reports while fish reads input; leave child programs in control of theirs.
+      function __fish_enable_focus_reporting --on-event fish_prompt
+        printf '\e[?1004h'
+      end
+      function __fish_disable_focus_reporting --on-event fish_preexec --on-event fish_exit
+        printf '\e[?1004l'
+      end
+    '';
+  };
+
   programs.fzf.enable = true;
   programs.fish = {
     enable = true;
